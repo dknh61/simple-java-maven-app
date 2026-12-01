@@ -24,6 +24,16 @@ environment {
                 }
             }
         }
+        stage('Analyse') {
+            steps {
+                sh 'mvn spotbugs:check'
+            }
+            post {
+                always {
+                    junit 'target/spotbugsXml.xml'
+                }
+            }
+        }
 
         stage('Deliver') {
             steps {
