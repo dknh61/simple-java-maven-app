@@ -26,11 +26,13 @@ environment {
         }
         stage('Analyse') {
             steps {
-                sh 'mvn spotbugs:check'
+                sh 'mvn site'
             }
             post {
                 always {
-                    junit 'target/spotbugsXml.xml'
+                    pmd 'target/pmd.xml',
+                    cpd 'target/cpd.xml',
+                    spotbugs 'target/spotbugsXml.xml'
                 }
             }
         }
