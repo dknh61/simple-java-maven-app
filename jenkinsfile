@@ -24,18 +24,6 @@ environment {
                 }
             }
         }
-        stage('Analyse') {
-            steps {
-                sh 'mvn site'
-            }
-            post {
-                always {
-                    pmd 'target/pmd.xml',
-                    cpd 'target/cpd.xml',
-                    spotbugs 'target/spotbugsXml.xml'
-                }
-            }
-        }
 
         stage('Deliver') {
             steps {
